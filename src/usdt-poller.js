@@ -9,7 +9,7 @@ const API_KEY = process.env.API_KEY;
 const SPRING_WEBHOOK_URL = process.env.SPRING_WEBHOOK_URL;
 
 // 실행시점으로 1시간 전까지 들어온 데이터 검증
-let lastPollTime = Date.now() - 60 * 60 * 1000;
+let lastPollTime = Date.now() - 7 * 24 * 60 * 60 * 1000;
 
 // 토큰에서 실시간으로 쌓인 블록이 있는지 확인
 async function fetchIncomingTransactions() {
@@ -53,7 +53,7 @@ async function sendWebhook(tx, usdtKrwPrice) {
             to: tx.to,
             type: tx.token_info?.symbol,
             value: Number(usdtAmount),
-            amount: krwAmount,
+            amount: 110000,
         }, {
             headers: {
                 'Content-Type': 'application/json',
