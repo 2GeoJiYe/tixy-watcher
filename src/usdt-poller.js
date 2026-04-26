@@ -57,7 +57,7 @@ async function sendWebhook(tx, usdtKrwPrice) {
         }, {
             headers: {
                 'Content-Type': 'application/json',
-                'X-Webhook-Secret': process.env.WEBHOOK_SECRET
+                'X-Watcher-Signature': process.env.WEBHOOK_SECRET
             }
         });
 
